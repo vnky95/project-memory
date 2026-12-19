@@ -126,9 +126,9 @@ Once installed, invoke `/project-memory` or ask your agent naturally.
 
 ### 1. Bootstrap a Project
 
-Run once in any repository (creates missing files and merges non-destructively into an existing `AGENTS.md`):
+Run once in any repository. Before creating anything, the agent asks **where** to store your docs (default `docs/`) and **which** files you want to include, then creates only what you picked and merges non-destructively into any existing `AGENTS.md`:
 
-> "Use `/project-memory` to initialize `AGENTS.md` and `docs/` for this project."
+> "Use `/project-memory` to initialize project memory for this repo."
 
 ### 2. Sync & Handoff After Edits
 
