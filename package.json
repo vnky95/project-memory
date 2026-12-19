@@ -1,0 +1,14 @@
+{
+  "name": "project-memory-skill",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Persistent cross-agent project memory skill for Antigravity, Codex, and Claude Code",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vnky95/project-memory"
+  },
+  "license": "MIT",
+  "scripts": {
+    "check-frontmatter": "node scripts/check-frontmatter.mjs"
+  }
+}
