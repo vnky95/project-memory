@@ -4,7 +4,7 @@
 
 Persistent project memory and agent handoff for **Antigravity**, **Codex**, **Claude Code**, and any agent compatible with [skills.sh](https://skills.sh).
 
-Small, practical, and zero-lock-in: every project gets one root `AGENTS.md` and five focused Markdown files inside `docs/` so any AI agent can pick up right where the previous one left off.
+Small, practical, and zero-lock-in: every project gets one root `AGENTS.md` and seven focused Markdown files inside `docs/` so any AI agent can pick up right where the previous one left off.
 
 ## Installation (30-second setup)
 
@@ -91,11 +91,17 @@ Re-run the command to update.
 
 **The Problem**: You start planning in Antigravity, implement a module in Claude Code, and fix a bug in Codex—but none of them know what the others edited.
 
-**The Fix**: Root [`AGENTS.md`](./skills/project-memory/templates/AGENTS.md) enforces one shared discipline across every agent: read `docs/HANDOFF.md` on entry, prepend every edit to `docs/UPDATES.md`, and refresh `docs/HANDOFF.md` before signing off.
+**The Fix**: Root [`AGENTS.md`](./skills/project-memory/templates/AGENTS.md) enforces one shared discipline across every agent: read `docs/HANDOFF.md` and `docs/TASKS.md` on entry, check `docs/DECISIONS.md` before reversing technical choices, prepend every edit to `docs/UPDATES.md`, and refresh `docs/HANDOFF.md` before signing off.
 
-### #3: Plans, Requirements, and Docs Drift Apart
+### #3: Future Agents Undo Decisions Without Knowing Why
 
-**The Problem**: Specs live in chat history, plans sit in random scratch files, and nobody knows which files changed yesterday.
+**The Problem**: One agent picks F32 for the KV cache to simplify numerical comparisons. Tomorrow, another agent switches it to F16 without realizing why F32 was chosen—breaking comparisons.
+
+**The Fix**: [`docs/DECISIONS.md`](./skills/project-memory/templates/DECISIONS.md) records Architecture Decision Records (`ADR-NNN`) with the decision, reason, tradeoff, and exact revisit trigger.
+
+### #4: Tasks, Plans, Requirements, and Docs Drift Apart
+
+**The Problem**: Specs live in chat history, plans sit in random scratch files, tasks aren't tracked across sessions, and nobody knows which files changed yesterday.
 
 **The Fix**: Each concern has one clean home inside `docs/`:
 
@@ -106,6 +112,8 @@ your-project/
     ├── PRD.md         # Product goals, scope & acceptance criteria
     ├── PROJECT.md     # End-to-end architecture, tech stack, setup & commands
     ├── PLANS.md       # Active, queued & completed execution plans
+    ├── TASKS.md       # Cross-session task tracker (In Progress / Pending / Completed)
+    ├── DECISIONS.md   # Architecture decisions (ADRs) preserving reasoning & tradeoffs
     ├── UPDATES.md     # Reverse-chronological log of files edited & why
     └── HANDOFF.md     # Current-state snapshot for the next agent
 ```
@@ -144,6 +152,8 @@ Start a new chat in Antigravity, Codex, or Claude Code and say:
 | :--- | :--- | :--- | :--- |
 | `AGENTS.md` | Project root | Agent rules & pointers to `docs/` | Update when conventions change |
 | `HANDOFF.md` | `docs/` | Current status, blockers & next steps | Overwritten snapshot on handoff |
+| `TASKS.md` | `docs/` | Cross-session task tracker (`In Progress`, `Pending`, `Completed`) | Update checkboxes as tasks move |
+| `DECISIONS.md` | `docs/` | Architecture decisions (`ADR-NNN`), reasons, tradeoffs & revisit rules | Append/update on non-obvious choices |
 | `UPDATES.md` | `docs/` | Files edited & brief descriptions | Prepend newest-first after edits |
 | `PLANS.md` | `docs/` | Active, queued & next executions | Update as plans progress |
 | `PROJECT.md` | `docs/` | End-to-end technical reference | Update when architecture changes |

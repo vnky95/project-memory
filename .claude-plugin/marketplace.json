@@ -10,7 +10,7 @@
       "name": "project-memory",
       "source": "./",
       "version": "1.0.0",
-      "description": "Persistent cross-agent project memory (AGENTS.md + docs/PRD.md, PROJECT.md, PLANS.md, UPDATES.md, HANDOFF.md).",
+      "description": "Persistent cross-agent project memory (AGENTS.md + docs/PRD.md, PROJECT.md, PLANS.md, TASKS.md, DECISIONS.md, UPDATES.md, HANDOFF.md).",
       "category": "productivity",
       "keywords": [
         "agents",

@@ -14,10 +14,12 @@
 .
 ├── AGENTS.md
 └── docs/
+    ├── DECISIONS.md
     ├── HANDOFF.md
     ├── PLANS.md
     ├── PRD.md
     ├── PROJECT.md
+    ├── TASKS.md
     └── UPDATES.md
 ```
 

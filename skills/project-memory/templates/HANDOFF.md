@@ -17,10 +17,12 @@ Project memory initialized.
 - None.
 
 ## Exact Next Steps
-1. Review `docs/PLANS.md` for the next queued task.
+1. Review `docs/TASKS.md` and `docs/PLANS.md` for the next active task.
 
 ## Key Files to Read First
 - `AGENTS.md`
+- `docs/TASKS.md`
+- `docs/DECISIONS.md`
 - `docs/PLANS.md`
 - `docs/UPDATES.md`
 - `docs/PROJECT.md`

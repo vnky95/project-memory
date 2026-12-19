@@ -39,6 +39,8 @@ const requiredTemplates = [
   "PRD.md",
   "PROJECT.md",
   "PLANS.md",
+  "TASKS.md",
+  "DECISIONS.md",
   "UPDATES.md",
   "HANDOFF.md",
 ];

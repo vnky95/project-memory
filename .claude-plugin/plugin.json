@@ -1,7 +1,7 @@
 {
   "name": "project-memory",
   "version": "1.0.0",
-  "description": "Persistent cross-agent project memory skill for Antigravity, Codex, and Claude Code. Initializes and maintains root AGENTS.md and docs/ (PRD.md, PROJECT.md, PLANS.md, UPDATES.md, HANDOFF.md).",
+  "description": "Persistent cross-agent project memory skill for Antigravity, Codex, and Claude Code. Initializes and maintains root AGENTS.md and docs/ (PRD.md, PROJECT.md, PLANS.md, TASKS.md, DECISIONS.md, UPDATES.md, HANDOFF.md).",
   "author": {
     "name": "vnky95",
     "url": "https://github.com/vnky95"
